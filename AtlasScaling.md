@@ -13,7 +13,7 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 - **Franklin & Paxinos sagittal plates.** Similar to the in-skull atlases at the front, then decreasing to about −5° by bregma −7.
 - **Horizontal planes.** At the front of the brain these are tilted more than the coronal planes (about 8–13°, against 4–5°). Coronal planes set the AP drift of a probe with depth.
 
-> **What I'd recommend**
+> **A tentative suggestion**
 > - **Bregma:** the standard estimate (Allen CCF voxel AP 520, DV 44, ML 570.5 at 10 µm).
 > - **Scaling:** in-skull MRI scaling (Qiu et al. 2018).
 > - **Tilt:** **4.5° measured in the Allen CCF**, the in-skull average over the whole brain. How to enter it depends on whether your tool tilts before or after rescaling:
