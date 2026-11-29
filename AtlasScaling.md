@@ -18,8 +18,7 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 > - **Scaling:** in-skull MRI scaling (Qiu et al. 2018).
 > - **Tilt:** **4.5° measured in the Allen CCF**, the in-skull average over the whole brain. How to enter it depends on whether your tool tilts before or after rescaling:
 >   - Pinpoint (tilts before rescaling): 4.5°
->   - Trajectory Explorer (tilts after rescaling): 5.3°
->   - pixelmap (tilts after its DV squish): 5.1°
+>   - Trajectory Explorer and pixelmap (tilt after the Toronto rescaling): 5.3°
 > - **If your tool supports a tilt that changes along AP,** follow the in-skull average: about 5.4° at the front, easing to 3.2° in the hindbrain.
 > - **Best of all:** check against your own histology. Compare planned and reconstructed probe tracks from your experiments, and adjust bregma, scaling and tilt to match. Animals and rigs vary by a few hundred µm.
 
