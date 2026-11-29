@@ -8,50 +8,61 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 
 ## Short version
 
-The best reference for a live mouse is a brain imaged still inside the skull. Two independent MRI atlases do this, each levelled on bregma and lambda taken from micro-CT, and they broadly agree. We recommend the Duke atlas, because its template was built without reference to Allen and its lambda sits where Paxinos puts it. Compared with Allen, Duke's stereotaxic coronal planes tilt by about 6° through the forebrain and midbrain, easing to about 3° in the hindbrain. Perens comes out 1.5–2° flatter.
+- **In-skull MRI atlases.** Two atlases image the brain inside the skull and level it on bregma and lambda from micro-CT: [Duke](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/) and [Perens](https://doi.org/10.1007/s12021-023-09623-9). Averaged, they put stereotaxic coronal planes at about +5° to Allen at the front of the brain and about +3° in the hindbrain.
+- **IBL probe tracks.** At bregma −2, IBL probes came out tilted by about 5° in the CCF, with large variation between probes and labs ([figure 2f](https://elifesciences.org/articles/100840)).
+- **Franklin & Paxinos sagittal plates.** Similar to the in-skull atlases at the front, then decreasing to about −5° by bregma −7.
+- **Horizontal planes.** At the front of the brain these are tilted more than the coronal planes (about 8–13°, against 4–5°). Coronal planes set the AP drift of a probe with depth.
 
-Real probe tracks agree. In the IBL's reproducibility study, 99 probes aimed at the same site (bregma −2 mm) ended up tilted by about 5° in the CCF compared with their planned angle ([figure 2f](https://elifesciences.org/articles/100840)). It's a noisy measurement, though: individual probes range from about −8° to +19°, and the average for each lab ranges from about 1° to 8°. 
+> **What I'd recommend**
+> - **Bregma:** the standard estimate (Allen CCF voxel AP 520, DV 44, ML 570.5 at 10 µm).
+> - **Scaling:** in-skull MRI scaling (Qiu et al. 2018).
+> - **Tilt:** **4.5° measured in the Allen CCF**, the in-skull average over the whole brain. How to enter it depends on whether your tool tilts before or after rescaling:
+>   - Pinpoint (tilts before rescaling): 4.5°
+>   - Trajectory Explorer (tilts after rescaling): 5.3°
+>   - pixelmap (tilts after its DV squish): 5.1°
+> - **If your tool supports a tilt that changes along AP,** follow the in-skull average: about 5.4° at the front, easing to 3.2° in the hindbrain.
+> - **Best of all:** check against your own histology. Compare planned and reconstructed probe tracks from your experiments, and adjust bregma, scaling and tilt to match. Animals and rigs vary by a few hundred µm.
+
+<img src="./images/atlas_scaling/tilt_summary.png" width="100%">
+
+*How much stereotaxic coronal (left) and horizontal (right) planes are tilted relative to the Allen CCF, along the brain. Black: in-skull average. Brown: the Franklin & Paxinos sagittal plates. Red: IBL probe tracks.*
+
+<img src="./images/atlas_scaling/grid_summary.png" width="100%">
+
+*Each reference's 1 mm stereotaxic grid drawn on the same Allen sagittal slice (0.96 mm lateral). The Paxinos grid's tilt changes from front to back. The in-skull MRI grids are closer to a single tilt, with Duke steeper than Perens.*
+
+## Options and how different they are
+
+| Reference | What it is | Tilt vs Allen (coronal) | Notes |
+|---|---|---|---|
+| **In-skull average** (recommended) | Mean of the Duke and Perens in-skull MRI atlases | +5.4° (front) → +3.2° (hindbrain); 4.5° on average | The two atlases place lambda differently, which would shift their tilts in opposite directions. Averaging partly offsets this. |
+| Duke alone | In-skull MRI, built without reference to Allen | +6.5° → +4° | Bregma and lambda sit about 0.4 mm further forward on the brain than the standard estimates. Rough estimate: 1–3° flatter if levelled on the standard landmarks. |
+| Perens alone | In-skull MRI | +4.4° → +2.4° | Lambda sits about 0.6 mm further back on the brain. Processing included a final coarse registration to Allen. |
+| IBL probe tracks | 99 real probes at one site (bregma −2) | about +5° (lab means 1° to 8°) | Measured in real surgeries; noisy, one site. |
+| Franklin & Paxinos sagittal plates | One fixed, sectioned brain | +5° (front) → −5° (hindbrain) | Tilt changes along its length. |
+| Standard 5° tilt (current tools) | Earlier IBL-based estimate | 4.3° in Allen units in the Trajectory Explorer (it tilts after rescaling); 5° in Pinpoint | Close to the in-skull average. |
+
+**How much this matters in practice.** Compared with a full 3D map onto the Duke brain, any sensible single tilt (4.3–5.2° in Allen units) leaves shape errors of about 0.1–0.3 mm. The choice of bregma matters more: different estimates disagree by up to about 0.5 mm in AP. The Paxinos hindbrain bend matters most, at up to about 0.7 mm at depth. These are similar in size to animal-to-animal variability. Checking against your own histology covers all of them.
 
 <img src="./images/atlas_scaling/ibl_fig2f.png" width="45%">
 
-*IBL repeated-site probes, histology angle relative to the planned angle (figure 2f from [IBL et al. 2025](https://elifesciences.org/articles/100840)). Each line is one probe, coloured by lab; crosses are lab means, and the black cross is the overall mean. Negative AP here means the tip ended up further back, which is positive in the plots on this page.*
+*IBL repeated-site probes: histology angle relative to the planned angle (figure 2f from [IBL et al. 2025](https://elifesciences.org/articles/100840), CC BY 4.0). Each line is one probe, coloured by lab. Negative AP here means the tip ended up further back, which is positive on this page.*
 
-Franklin & Paxinos is often used as the stereotaxic reference, but it's one fixed brain cut into sections. It matches the in-skull brains at the front, but behind bregma its plates gradually tilt the other way, reaching about −6° in the hindbrain. That is 7–9° away from the in-skull brains, or roughly 0.7 mm AP at 5 mm depth. So matching Allen to Paxinos isn't the same as making it stereotaxic.
+## Notes
 
-> **What we recommend**
-> - **Tilt:** follow the Duke curve: about 6° through the forebrain and midbrain, easing to about 3° in the hindbrain.
-> - **If your tool only takes one number:** 5.2°, measured in the Allen CCF. If your tool applies the tilt after a 0.885 DV squish (Trajectory Explorer, Pinpoint and pixelmap do), that's about 5.8°.
-> - **Best of all:** measure your own offset. Compare planned and histology-reconstructed probe tracks from your own experiments, and adjust bregma, scaling and tilt to match.
+- **Units.** Angles on this page are measured in the Allen CCF as published, before any rescaling. Tools that rescale Allen first and then tilt it need a larger number, because the CCF is about 13% taller in DV than a live brain: tan(tool angle) = tan(Allen angle) × AP scale ÷ DV scale.
+- **Scaling.** The planning tools rescale Allen with the Toronto MRI values ([Qiu et al. 2018](https://www.nature.com/articles/s41467-018-04921-2)), which were adopted before the Duke and Perens atlases were published. Compared with the in-skull atlases (live brain size ÷ Allen size):
 
+  | | AP | DV | ML |
+  |---|---|---|---|
+  | Toronto (Qiu 2018) | 1.031 | 0.885 | 0.952 |
+  | Duke | 1.078 | 0.890 | 0.991 |
+  | Perens | 1.008 | 1.005 | 1.001 |
 
-<img src="./images/atlas_scaling/tilt_profile.png" width="100%">
-
-*Tilt of each atlas's coronal planes relative to Allen, along the brain. Positive means the bottom of the plane sits further back in Allen. Curves are smoothed over 0.75 mm. Duke is left out in front of bregma +3.5, where its olfactory bulb doesn't fit. The dashed line is the single-value recommendation. The red diamond is the IBL probe-track average; its bar spans the range of lab averages.*
-
-A note on units: the angles on this page are measured in the Allen CCF as published, before any resizing. Tools that resize Allen first and then pitch it quote the angle after resizing, which comes out about 10–15% larger because the CCF is squashed in DV. So 5.2° in Allen is about 5.8° after a 0.885 DV squish, and the common 5° pitch applied after resizing is about 4.3° in Allen.
-
-## How this was measured
-
-Each atlas was registered to Allen using about 44 shared regions: the brain outline, major nuclei, fibre tracts and ventricles. The fit is local, every 0.4 mm along the brain, so the tilt can change from front to back.
-
-- **[Franklin & Paxinos, 3rd ed.](https://www.elsevier.com/books/paxinos-and-franklins-the-mouse-brain-in-stereotaxic-coordinates/franklin/978-0-12-374244-5).** One fixed, sectioned brain, fitted plate by plate using the plate matches from [Chon et al. 2019](https://www.nature.com/articles/s41467-019-13057-w).
-- **[Perens et al. 2023](https://doi.org/10.1007/s12021-023-09623-9).** Average in-skull MRI with a micro-CT skull frame.
-- **[Duke DMBA (Mansour et al. 2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/).** Average in-skull MRI built without reference to Allen, also with a micro-CT skull frame. The authors themselves report that Allen is tilted by about 4°.
-- **[Dorr / MICe](https://www.mouseimaging.ca/technologies/mouse_atlas/).** Tried, but its fit was too rough to use.
-- **[IBL probe tracks](https://elifesciences.org/articles/100840).** Not an atlas, but the angle between each probe's planned trajectory and its histology track in the CCF (their figure 2f; a negative AP angle there means the tip ended up further back, i.e. positive here). It only covers one site, so it's a single point on the plot.
-
-The plot below draws each atlas's coronal planes on the Allen brain. Planes from the same atlas share a colour; the numbers above are bregma, and the numbers below are the tilt.
-
-<img src="./images/atlas_scaling/tilt_sagittal_overlay.png" width="100%">
-
-To check the fits, here are the other atlases' region outlines (colour) on top of Allen's (white). 
-
-<img src="./images/atlas_scaling/fit_outlines_sag.png" width="100%">
-
-## Caveats
-
-- There are only two in-skull datasets, both averages of adult C57BL/6 mice, and individual animals vary by a few degrees.
-- Perens and Duke differ by about 1.5–2° through the middle of the brain. We recommend Duke: Perens was partly registered to Allen in its final processing step, which can pull it towards Allen, and its lambda lands about 0.7 mm further back on the brain than Duke's or Paxinos'. Either way, the difference is about 0.1 mm at the bottom of the brain.
-- Both MRI atlases are levelled on bregma and lambda by construction (Duke also uses the anterior commissure, but only to set the left–right rotation).
-
-
+  Duke and Toronto agree on DV, the largest correction. Duke is larger in AP and ML; its reference brain is its largest specimen (bregma–lambda 4.67 mm, against an average of 4.31 mm). Perens comes out at about 1.0 on every axis, consistent with its final registration to Allen, so it doesn't inform size. Brain size also varies by a few % between animals, which is why the tools rescale each mouse by its bregma–lambda distance.
+- **Why coronal and horizontal tilts differ.** Part of it is units: Allen is stretched in DV, so in Allen coordinates near-vertical lines lean less and near-horizontal lines tilt more. The rest is a difference in shape between Allen and the in-skull brains at the front. A single tilt can't match both; for frontal targets the difference is about 0.3–0.5 mm in DV.
+- **How the numbers were made.**
+  - The in-skull atlases were registered to Allen in 3D, using about 40 shared regions. Duke was also registered with a non-rigid map (ANTs).
+  - Five Franklin & Paxinos sagittal plates (lateral 0.48–1.44 mm) were registered to the Allen template with a 2D fit whose tilt changes smoothly along AP.
+  - Earlier versions of this page used the Paxinos coronal plates, which show the same trend.
+- **Caveats.** Only two in-skull datasets, both averages of adult C57BL/6 mice. Overall tilt is uncertain by about ±2°, depending on how bregma and lambda are placed. The horizontal tilt is less certain than the coronal tilt.
