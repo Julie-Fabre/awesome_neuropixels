@@ -38,5 +38,4 @@ To check the fits, here are the other atlases' region outlines (colour) on top o
 - There are only two in-skull datasets, both averages of adult C57BL/6 mice, and individual animals vary by a few degrees.
 - Perens and Duke differ by about 2° through the middle of the brain, so the Trajectory Explorer uses their average.
 - Duke chose its coronal plane to match Paxinos, so their agreement at the front is partly by design. The disagreement in the hindbrain is not.
-- None of this has been checked against histology-verified probe tracks in the hindbrain yet. That would be the real test.
 
