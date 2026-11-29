@@ -10,7 +10,11 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 
 The best reference for a live mouse is a brain imaged still inside the skull. Two independent MRI atlases do this, each with bregma and lambda taken from micro-CT, and they agree. Compared with Allen, the stereotaxic coronal planes tilt by about 4–6° through the forebrain and midbrain, easing to about 3° in the hindbrain.
 
-Real probe tracks agree. In the IBL's reproducibility study, 99 probes aimed at the same site (bregma −2 mm) ended up tilted by about 5° in the CCF compared with their planned angle ([figure 2f](https://elifesciences.org/articles/100840)). That sits right on the in-skull curves, and well away from Paxinos, which is about 0° there.
+Real probe tracks agree. In the IBL's reproducibility study, 99 probes aimed at the same site (bregma −2 mm) ended up tilted by about 5° in the CCF compared with their planned angle ([figure 2f](https://elifesciences.org/articles/100840)). That sits right on the in-skull curves, and well away from Paxinos, which is about 0° there. It's a noisy measurement, though: individual probes range from about −8° to +19°, and the average for each lab ranges from about 1° to 8°. It only becomes a clear signal when you average many probes.
+
+<img src="./images/atlas_scaling/ibl_fig2f.png" width="45%">
+
+*IBL repeated-site probes, histology angle relative to the planned angle (figure 2f from [IBL et al. 2025](https://elifesciences.org/articles/100840), CC BY 4.0). Each line is one probe, coloured by lab; crosses are lab means, and the black cross is the overall mean. Negative AP here means the tip ended up further back, which is positive in the plots on this page.*
 
 Franklin & Paxinos is often used as the stereotaxic reference, but it's one fixed brain cut into sections. It matches the in-skull brains at the front, but behind bregma its plates gradually tilt the other way, reaching about −6° in the hindbrain. That is 7–9° away from the in-skull brains, or roughly 0.7 mm AP at 5 mm depth. So matching Allen to Paxinos isn't the same as making it stereotaxic.
 
@@ -18,7 +22,7 @@ Franklin & Paxinos is often used as the stereotaxic reference, but it's one fixe
 
 <img src="./images/atlas_scaling/tilt_profile.png" width="100%">
 
-*Tilt of each atlas's coronal planes relative to Allen, along the brain. Positive means the bottom of the plane sits further back in Allen. Curves are smoothed over 0.75 mm. Duke is left out in front of bregma +3.5, where its olfactory bulb doesn't fit.*
+*Tilt of each atlas's coronal planes relative to Allen, along the brain. Positive means the bottom of the plane sits further back in Allen. Curves are smoothed over 0.75 mm. Duke is left out in front of bregma +3.5, where its olfactory bulb doesn't fit. The red diamond is the IBL probe-track average; its bar spans the range of lab averages.*
 
 ## How this was measured
 
@@ -43,5 +47,5 @@ To check the fits, here are the other atlases' region outlines (colour) on top o
 - There are only two in-skull datasets, both averages of adult C57BL/6 mice, and individual animals vary by a few degrees.
 - Perens and Duke differ by about 2° through the middle of the brain, so the Trajectory Explorer uses their average.
 - Both MRI atlases are levelled on bregma and lambda by construction (Duke also uses the anterior commissure, but only to set the left–right rotation). They place lambda differently on the brain, though: Perens' lambda lands about 0.7 mm further back on the Allen brain than Duke's or Paxinos', which may be why Perens comes out 1.5–2° flatter.
-- The IBL value (about 5°) is read off their figure 2f, from one site.
+- The IBL value (about 5°) is read off their figure 2f, comes from one site, and is noisy from probe to probe and lab to lab (see above).
 
