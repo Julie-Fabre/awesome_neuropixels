@@ -8,7 +8,7 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 
 ## Short version
 
-The best reference for a live mouse is a brain imaged still inside the skull. Two independent MRI atlases do this, each with bregma and lambda taken from micro-CT, and they agree. Compared with Allen, the stereotaxic coronal planes tilt by about 4–6° through the forebrain and midbrain, easing to about 3° in the hindbrain.
+The best reference for a live mouse is a brain imaged still inside the skull. Two independent MRI atlases do this, each levelled on bregma and lambda taken from micro-CT, and they broadly agree. We follow the Duke atlas, because its template was built without reference to Allen and its lambda sits where Paxinos puts it. Compared with Allen, Duke's stereotaxic coronal planes tilt by about 6° through the forebrain and midbrain, easing to about 3° in the hindbrain. Perens comes out 1.5–2° flatter.
 
 Real probe tracks agree. In the IBL's reproducibility study, 99 probes aimed at the same site (bregma −2 mm) ended up tilted by about 5° in the CCF compared with their planned angle ([figure 2f](https://elifesciences.org/articles/100840)). It's a noisy measurement, though: individual probes range from about −8° to +19°, and the average for each lab ranges from about 1° to 8°. 
 
@@ -22,6 +22,8 @@ Franklin & Paxinos is often used as the stereotaxic reference, but it's one fixe
 <img src="./images/atlas_scaling/tilt_profile.png" width="100%">
 
 *Tilt of each atlas's coronal planes relative to Allen, along the brain. Positive means the bottom of the plane sits further back in Allen. Curves are smoothed over 0.75 mm. Duke is left out in front of bregma +3.5, where its olfactory bulb doesn't fit. The red diamond is the IBL probe-track average; its bar spans the range of lab averages.*
+
+A note on units: the angles on this page are measured in the Allen CCF as published, before any resizing. Tools that resize Allen first and then pitch it (Trajectory Explorer, Pinpoint, pixelmap) quote the angle after resizing, which comes out about 10–15% larger because the CCF is squashed in DV. Duke's brain-wide average of about 5.2° in Allen is about 5.8° after pixelmap's resizing. The common 5° pitch, applied after resizing, is about 4.3° in Allen.
 
 ## How this was measured
 
@@ -44,7 +46,7 @@ To check the fits, here are the other atlases' region outlines (colour) on top o
 ## Caveats
 
 - There are only two in-skull datasets, both averages of adult C57BL/6 mice, and individual animals vary by a few degrees.
-- Perens and Duke differ by about 2° through the middle of the brain, so the Trajectory Explorer uses their average.
-- Both MRI atlases are levelled on bregma and lambda by construction (Duke also uses the anterior commissure, but only to set the left–right rotation). They place lambda differently on the brain, though: Perens' lambda lands about 0.7 mm further back on the Allen brain than Duke's or Paxinos', which may be why Perens comes out 1.5–2° flatter.
+- Perens and Duke differ by about 1.5–2° through the middle of the brain. We follow Duke: Perens was partly registered to Allen in its final processing step, which can pull it towards Allen, and its lambda lands about 0.7 mm further back on the brain than Duke's or Paxinos'. Either way, the difference is about 0.1 mm at the bottom of the brain.
+- Both MRI atlases are levelled on bregma and lambda by construction (Duke also uses the anterior commissure, but only to set the left–right rotation).
 
 
