@@ -1,5 +1,7 @@
 # The Allen CCF is not a stereotaxic atlas
 
+> A versioned, citable copy of this page with the analysis code is at [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
+
 Most 3D probe-planning tools (Neuropixels Trajectory Explorer, Pinpoint, HERBS) work in the Allen CCF. But the CCF isn't in stereotaxic space. It has no bregma or lambda, and it isn't the size of a representive live brain (it's scaled in DV by about 15%- see image below). 
 ![alt text](image.png)
 It also isn't levelled on bregma and lambda, so its coronal planes are tilted compared with stereotaxic ones. To turn a CCF target into coordinates you can use in surgery, you need a transform, and the probe planign tools have to estimate one.
@@ -19,7 +21,6 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 > - **Tilt:** **4.5° measured in the Allen CCF**, the in-skull average over the whole brain. How to enter it depends on whether your tool tilts before or after rescaling:
 >   - Pinpoint (tilts before rescaling): 4.5°
 >   - Trajectory Explorer and pixelmap (tilt after the Toronto rescaling): 5.3°
-> - **If your tool supports a tilt that changes along AP,** follow the in-skull average: about 5.4° at the front, easing to 3.2° in the hindbrain.
 > - **Best of all:** check against your own histology. Compare planned and reconstructed probe tracks from your experiments, and adjust bregma, scaling and tilt to match. 
 
 <img src="./images/atlas_scaling/tilt_summary.png" width="100%">
@@ -51,6 +52,8 @@ A single tilt fixes the vertical lines exactly and gets the horizontal lines clo
 | IBL probe tracks | 99 real probes at one site (bregma −2) | about +5° (lab means 1° to 8°) | Measured in real surgeries; noisy, one site. |
 | Franklin & Paxinos sagittal plates | One fixed, sectioned brain | +5° (front) → −5° (hindbrain) | Tilt changes along its length. |
 | Standard 5° tilt (current tools) | Earlier IBL-based estimate | 4.3° in Allen units in the Trajectory Explorer (it tilts after rescaling); 5° in Pinpoint | Close to the in-skull average. |
+
+**A single tilt is enough.** We also built a full average of the two in-skull maps (each rescaled to the Toronto size and aligned to the standard bregma). It keeps their curvature and their changes along AP, but differs from the single 4.5° tilt by under about 0.15 mm almost everywhere.
 
 **How much this matters in practice.** Compared with a full 3D map onto the Duke brain, any sensible single tilt (4.3–5.2° in Allen units) leaves shape errors of about 0.1–0.3 mm. The choice of bregma matters more: different estimates disagree by up to about 0.5 mm in AP. The Paxinos hindbrain bend matters most, at up to about 0.7 mm at depth. These are similar in size to animal-to-animal variability. Checking against your own histology covers all of them.
 
