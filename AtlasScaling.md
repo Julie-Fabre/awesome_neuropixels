@@ -11,7 +11,7 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 - **In-skull MRI atlases.** Two atlases image the brain inside the skull and level it on bregma and lambda from micro-CT: [Duke](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/) and [Perens](https://doi.org/10.1007/s12021-023-09623-9). Averaged, they put stereotaxic coronal planes at about +5° to Allen at the front of the brain and about +3° in the hindbrain.
 - **IBL probe tracks.** At bregma −2, IBL probes came out tilted by about 5° in the CCF, with large variation between probes and labs ([figure 2f](https://elifesciences.org/articles/100840)).
 - **Franklin & Paxinos sagittal plates.** Similar to the in-skull atlases at the front, then decreasing to about −5° by bregma −7.
-- **Horizontal planes.** At the front of the brain these are tilted more than the coronal planes (about 8–13°, against 4–5°). Coronal planes set the AP drift of a probe with depth.
+- **Horizontal planes.** These slope a little more than the coronal planes lean, most at the front of the brain (see below).
 
 > **A tentative suggestion**
 > - **Bregma:** the standard estimate (Allen CCF voxel AP 520, DV 44, ML 570.5 at 10 µm).
@@ -29,6 +29,17 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 <img src="./images/atlas_scaling/grid_summary.png" width="100%">
 
 *Each reference's 1 mm stereotaxic grid drawn on the same Allen sagittal slice (0.96 mm lateral). The Paxinos grid's tilt changes from front to back. The in-skull MRI grids are closer to a single tilt, with Duke steeper than Perens.*
+
+## Coronal vs horizontal planes
+
+<img src="./images/atlas_scaling/coronal_vs_horizontal.png" width="100%">
+
+Picture the stereotaxic grid drawn on a sagittal Allen slice: vertical lines are coronal planes, horizontal lines are horizontal planes. If Allen were just rotated, the whole grid would turn rigidly and both sets of lines would tilt by the same angle. What we see is closer to a slight parallelogram. The vertical lines lean about 4.5°, while the horizontal lines slope about 6–7° on average and about 10° at the front of the brain. Part of this is units (Allen is stretched in DV), and part is a difference in shape.
+
+- **Vertical lines (coronal tilt)** set where a vertical probe ends up as it goes deeper. At 5 mm depth, 4.5° is about 0.4 mm of AP drift.
+- **Horizontal lines (horizontal tilt)** set whether a target in front of or behind bregma sits at the right depth. Each 1° of mismatch is about 0.02 mm of depth error per mm of AP distance from bregma.
+
+A single tilt fixes the vertical lines exactly and gets the horizontal lines close. In tools that tilt after rescaling, 5.3° matches the coronal average and 5.5° would match the horizontal average, so the two choices are nearly the same. The remaining difference is at the very front of the brain: about 3°, or 0.1–0.2 mm of depth 2–3 mm in front of bregma.
 
 ## Options and how different they are
 
@@ -59,7 +70,6 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
   | Perens | 1.008 | 1.005 | 1.001 |
 
   Duke and Toronto agree on DV, the largest correction. Duke is larger in AP and ML; its reference brain is its largest specimen (bregma–lambda 4.67 mm, against an average of 4.31 mm). Perens comes out at about 1.0 on every axis, consistent with its final registration to Allen, so it doesn't inform size. Brain size also varies by a few % between animals, which is why the tools rescale each mouse by its bregma–lambda distance.
-- **Why coronal and horizontal tilts differ.** Part of it is units: Allen is stretched in DV, so in Allen coordinates near-vertical lines lean less and near-horizontal lines tilt more. The rest is a difference in shape between Allen and the in-skull brains at the front. A single tilt can't match both; for frontal targets the difference is about 0.3–0.5 mm in DV.
 - **How the numbers were made.**
   - The in-skull atlases were registered to Allen in 3D, using about 40 shared regions. Duke was also registered with a non-rigid map (ANTs).
   - Five Franklin & Paxinos sagittal plates (lateral 0.48–1.44 mm) were registered to the Allen template with a 2D fit whose tilt changes smoothly along AP.
