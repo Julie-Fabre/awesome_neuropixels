@@ -35,12 +35,11 @@ In these tools, DV scaling comes from in-skull MRI ([Qiu et al. 2018](https://ww
 
 <img src="./images/atlas_scaling/coronal_vs_horizontal.png" width="100%">
 
-Picture the stereotaxic grid drawn on a sagittal Allen slice: vertical lines are coronal planes, horizontal lines are horizontal planes. If Allen were just rotated, the whole grid would turn rigidly and both sets of lines would tilt by the same angle. What we see is closer to a slight parallelogram. The vertical lines lean about 4.5°, while the horizontal lines slope about 6–7° on average and about 10° at the front of the brain. Part of this is units (Allen is stretched in DV), and part is a difference in shape.
+Picture the stereotaxic grid drawn on a sagittal Allen slice: vertical lines are coronal planes, horizontal lines are horizontal planes. If Allen were just rotated, the whole grid would turn rigidly and both sets of lines would tilt by the same angle. What we see is closer to a slight parallelogram. The vertical lines lean about 4.5°, while the horizontal lines slope about 6–7° on average and about 10° at the front of the brain. 
 
 - **Vertical lines (coronal tilt)** set where a vertical probe ends up as it goes deeper. At 5 mm depth, 4.5° is about 0.4 mm of AP drift.
 - **Horizontal lines (horizontal tilt)** set whether a target in front of or behind bregma sits at the right depth. Each 1° of mismatch is about 0.02 mm of depth error per mm of AP distance from bregma.
 
-A single tilt fixes the vertical lines exactly and gets the horizontal lines close. In tools that tilt after rescaling, 5.3° matches the coronal average and 5.5° would match the horizontal average, so the two choices are nearly the same. The remaining difference is at the very front of the brain: about 3°, or 0.1–0.2 mm of depth 2–3 mm in front of bregma.
 
 ## Options and how different they are
 
@@ -53,9 +52,6 @@ A single tilt fixes the vertical lines exactly and gets the horizontal lines clo
 | Franklin & Paxinos sagittal plates | One fixed, sectioned brain | +5° (front) → −5° (hindbrain) | Tilt changes along its length. |
 | Standard 5° tilt (current tools) | Earlier IBL-based estimate | 4.3° in Allen units in the Trajectory Explorer (it tilts after rescaling); 5° in Pinpoint | Close to the in-skull average. |
 
-**A single tilt is enough.** We also built a full average of the two in-skull maps (each rescaled to the Toronto size and aligned to the standard bregma). It keeps their curvature and their changes along AP, but differs from the single 4.5° tilt by under about 0.15 mm almost everywhere.
-
-**How much this matters in practice.** Compared with a full 3D map onto the Duke brain, any sensible single tilt (4.3–5.2° in Allen units) leaves shape errors of about 0.1–0.3 mm. The choice of bregma matters more: different estimates disagree by up to about 0.5 mm in AP. The Paxinos hindbrain bend matters most, at up to about 0.7 mm at depth. These are similar in size to animal-to-animal variability. Checking against your own histology covers all of them.
 
 <img src="./images/atlas_scaling/ibl_fig2f.png" width="45%">
 
