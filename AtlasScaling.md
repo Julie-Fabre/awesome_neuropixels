@@ -6,7 +6,7 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 
 > **New: a stereotaxic Allen atlas.** The Allen CCFv3 template and region labels, resampled into bregma coordinates (25 µm, NIfTI), using in-skull MRI scaling and tilt. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); the analysis code is in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
 
-## Short version
+## TLDR
 
 - **In-skull MRI atlases** ([Duke](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/), [Perens](https://doi.org/10.1007/s12021-023-09623-9)), levelled on bregma and lambda from micro-CT. Averaged, their coronal planes are tilted about 5° to Allen at the front and about 3° in the hindbrain, 4.5° on average.
 - **IBL probe tracks:** about 5° at bregma −2, with large variation between probes and labs ([figure 2f](https://elifesciences.org/articles/100840)).
