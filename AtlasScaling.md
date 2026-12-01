@@ -4,7 +4,7 @@ Most 3D probe-planning tools (Neuropixels Trajectory Explorer, Pinpoint, HERBS) 
 ![alt text](image.png)
 It also isn't levelled on bregma and lambda, so its coronal planes are tilted compared with stereotaxic ones. To turn a CCF target into coordinates you can actually use in surgery, you need a transform, and the probe-planning tools have to estimate one.
 
-> **New: a stereotaxic Allen atlas.** The Allen CCFv3 template and region labels, resampled into bregma coordinates (25 µm, NIfTI), using in-skull MRI scaling and tilt. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); the analysis code is in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
+> **an approx. stereotaxic Allen atlas.** The Allen CCFv3 template and region labels, resampled into bregma coordinates, using in-skull MRI scaling and tilt. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); the analysis code is in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
 
 ## TLDR
 
