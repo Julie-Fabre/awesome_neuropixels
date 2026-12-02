@@ -6,7 +6,11 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 
 > **New: an approximate stereotaxic Allen atlas.** The Allen CCFv3 template and region labels in bregma coordinates. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); details and code are in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
 
+<<<<<<< HEAD
 ## The problem
+=======
+## TLDR
+>>>>>>> 58b8783ee2f6812c974a4dc96a98321338c1dadf
 
 <img src="./images/atlas_scaling/overlay_allen.png" width="60%">
 
