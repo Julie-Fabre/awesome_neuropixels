@@ -8,14 +8,6 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 
 ## TLDR
 
-> **A tentative suggestion**
-> - **Bregma:** the standard estimate (Allen CCF voxel AP 520, DV 44, ML 570.5 at 10 µm).
-> - **Scaling:** in-skull MRI scaling (Qiu et al. 2018).
-> - **Tilt:** **4.5° measured in the Allen CCF.**
->   - Pinpoint (tilts before rescaling): 4.5°
->   - Trajectory Explorer and pixelmap (tilt after the Toronto rescaling): 5.3°
-> - **Best of all:** check against your own histology. Compare planned and reconstructed probe tracks from your experiments, and adjust bregma, scaling and tilt to match.
-
 <img src="./images/atlas_scaling/overlay_allen.png" width="60%">
 
 *How far each atlas is from Allen. Each one is rotated and scaled onto the Allen template (fitted on bregma +3.5 to −4 mm). The box and grid are its own stereotaxic frame (1 mm), drawn where they land on Allen. The angle mostly follows the brain's long axis, so it reflects the horizontal tilt more than the coronal tilt (see below). Sagittal, about 1 mm lateral.*
