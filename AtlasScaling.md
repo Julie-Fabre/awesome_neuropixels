@@ -10,11 +10,11 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 ## Atlas comparison
 
 
-<img src="./images/atlas_scaling/overlay_allen.png" width="60%">
+<img src="./images/atlas_scaling/overlay_allen.png" width="100%">
 
-*Stereotaxic atlases fitted onto the Allen template. The box and grid are each atlas's own stereotaxic frame (1 mm), drawn where they land on Allen. Fitted on bregma +3.5 to −4 mm; sagittal, about 1 mm lateral.*
+*(a) The Allen CCF, with the standard bregma at 0. (b) The same slice scaled to in-skull size (Toronto MRI). (c–e) Each stereotaxic atlas rotated and scaled onto the scaled Allen slice, fitted on bregma +3.5 to −4 mm. The box and grid are the atlas's own stereotaxic frame (1 mm), drawn where they land on Allen. (f) The recommended single tilt. Sagittal, about 1 mm lateral.*
 
-Fitted onto Allen, stereotaxic atlases are rotated by 4–12°. The difference has three parts: **tilt**, **bregma** and **size**.
+Allen is the wrong size (a vs b), and even once it is scaled, stereotaxic atlases sit rotated by 4–9° on it (c–e). The difference has three parts: **tilt**, **bregma** and **size**.
 
 ## Breakdown
 
@@ -44,7 +44,7 @@ The tilt also changes along the brain: about 6° at the front and 3° in the hin
 
 <img src="./images/atlas_scaling/grid_summary.png" width="100%">
 
-*Each reference's 1 mm stereotaxic grid (solid: coronal planes; dashed: horizontal planes) and brain outline on the same Allen sagittal slice (0.96 mm lateral). Scale bar: 2 mm.*
+*The Allen template in each stereotaxic frame, with a straight 1 mm grid (solid: coronal planes; dashed: horizontal planes). (a) Allen CCF with the standard bregma. (b) Scaled to in-skull size. (c–e) Warped to fit each reference; the coloured line is that reference's own brain outline. (f) The stereotaxic Allen atlas. Sagittal, 0.96 mm lateral.*
 
 ### Bregma
 
