@@ -153,9 +153,12 @@ Non recoverable implants:
 - <img src="./images/map.svg" width="3%"> atlases:
   - [Allen Brain Atlases - includes adult mouse, developing mouse, mouse spinal cord, adult human, and developing human](https://atlas.brain-map.org/)
   - [Allen CCFv3 in stereotaxic coordinates (bregma origin, in-skull MRI scaling and tilt)](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas) - [details](https://github.com/Julie-Fabre/allen-ccf-stereotaxic)
-  - [Mouse (adult) Franklin & Paxinos, ed. 2](https://www.researchgate.net/profile/Eva_Troyano_Rodriguez/post/Could_someone_provide_me_with_the_mouse_brain_atlas_by_Paxinos_and_Franklin_please/attachment/59d62d7e79197b807798bc53/AS:350559606460416@1460591331585/download/The+mouse+brain+in+stereotaxic+coordinates.pdf)
+  - Mouse (adult) Franklin & Paxinos [link: atlas+planning tool](https://labs.gaidi.ca/mouse-brain-atlas/) [link 2 : pdf alone](https://www.researchgate.net/profile/Eva_Troyano_Rodriguez/post/Could_someone_provide_me_with_the_mouse_brain_atlas_by_Paxinos_and_Franklin_please/attachment/59d62d7e79197b807798bc53/AS:350559606460416@1460591331585/download/The+mouse+brain+in+stereotaxic+coordinates.pdf)
   - [Mouse (adult) Allen + Franklin&Paxinos unified Atlas - Chon et al.](https://www.nature.com/articles/s41467-019-13057-w)
   - [Sprague Dawley rat (adult) Waxholm](https://www.nitrc.org/projects/whs-sd-atlas)
+  - [Rat Paxinos & Watson](https://labs.gaidi.ca/rat-brain-atlas/)
+
+
 
 ## Histology
 - <img src="./images/matlab.svg" width="3%"> For classical slice-by-slice histology (2D) [AP histology](https://github.com/petersaj/AP_histology)
