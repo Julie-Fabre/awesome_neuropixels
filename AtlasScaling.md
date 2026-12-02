@@ -4,18 +4,9 @@ Most 3D probe-planning tools (Neuropixels Trajectory Explorer, Pinpoint, HERBS) 
 ![alt text](image.png)
 It also isn't levelled on bregma and lambda, so its coronal planes are tilted compared with stereotaxic ones. To turn a CCF target into coordinates you can actually use in surgery, you need a transform, and the probe-planning tools have to estimate one.
 
-> **an approx. stereotaxic Allen atlas.** The Allen CCFv3 template and region labels, resampled into bregma coordinates, using in-skull MRI scaling, Duke's shape and the mean in-skull tilt. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); the analysis code is in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
+> **New: an approximate stereotaxic Allen atlas.** The Allen CCFv3 template and region labels in bregma coordinates, so you can read off stereotaxic coordinates for any Allen region directly. [Download the atlas](https://github.com/Julie-Fabre/allen-ccf-stereotaxic/tree/main/atlas); details and code are in [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic) ([doi:10.5281/zenodo.24667254](https://doi.org/10.5281/zenodo.24667254)).
 
 ## TLDR
-
-<img src="./images/atlas_scaling/overlay_allen.png" width="60%">
-
-*Each atlas rotated and scaled onto the Allen template, fitted on the forebrain and midbrain (bregma +3.5 to −4 mm). The box and grid are the atlas's own stereotaxic frame (1 mm), drawn as they land on Allen. The angle is driven mostly by the brain's long axis, so it reflects the horizontal tilt more than the coronal tilt. Paxinos doesn't match behind bregma −4, because its tilt changes along the brain. Sagittal, about 1 mm lateral.*
-
-
-- **In-skull MRI atlases** ([Duke](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/), [Perens](https://doi.org/10.1007/s12021-023-09623-9)), levelled on bregma and lambda from micro-CT. Their coronal planes are tilted 4.5° to Allen on average (Duke 5.5°, Perens 3.6°). Perens is used for this overall tilt only, because its final registration to Allen gives it Allen's shape. Duke's shape at that mean tilt (black curve; used for the atlas) runs from about 6° at the front to 3° in the hindbrain.
-- **IBL probe tracks:** about 5° at bregma −2, with large variation between probes and labs ([figure 2f](https://elifesciences.org/articles/100840)).
-- **Franklin & Paxinos sagittal plates:** similar at the front, decreasing to about −5° by bregma −7.
 
 > **A tentative suggestion**
 > - **Bregma:** the standard estimate (Allen CCF voxel AP 520, DV 44, ML 570.5 at 10 µm).
@@ -25,9 +16,28 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 >   - Trajectory Explorer and pixelmap (tilt after the Toronto rescaling): 5.3°
 > - **Best of all:** check against your own histology. Compare planned and reconstructed probe tracks from your experiments, and adjust bregma, scaling and tilt to match.
 
+<img src="./images/atlas_scaling/overlay_allen.png" width="60%">
+
+*How far each atlas is from Allen. Each one is rotated and scaled onto the Allen template (fitted on bregma +3.5 to −4 mm). The box and grid are its own stereotaxic frame (1 mm), drawn where they land on Allen. The angle mostly follows the brain's long axis, so it reflects the horizontal tilt more than the coronal tilt (see below). Sagittal, about 1 mm lateral.*
+
+## Where the numbers come from
+
+Only references that measured the brain independently of Allen are used. Anything registered to Allen inherits Allen's shape, so comparing it with Allen would be circular.
+
+| Reference | What it is | Used for |
+|---|---|---|
+| [Duke DMBA](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/) | MRI of brains in the skull, levelled on bregma and lambda from micro-CT. Built without Allen. | Shape and tilt |
+| [Perens et al.](https://doi.org/10.1007/s12021-023-09623-9) | MRI of brains in the skull, levelled on bregma and lambda from CT. But each brain was registered to Allen when the template was built, so its shape and size are Allen's. | Tilt only |
+| [Toronto MRI](https://www.nature.com/articles/s41467-018-04921-2) (Qiu et al.) | MRI of brains in the skull. | Size (scaling) |
+| [IBL probe tracks](https://elifesciences.org/articles/100840) | Planned vs histology-reconstructed tracks. | Check |
+| Franklin & Paxinos | Drawn sections from one brain. | Check |
+
+- **Tilt:** Duke's coronal planes are tilted 5.5° to Allen on average and Perens' 3.6°. They differ because bregma and lambda are hard to place, so we use their mean, **4.5°**. IBL tracks give about 5° at bregma −2.
+- **Shape:** the tilt isn't quite the same everywhere. Duke, set to the 4.5° mean, goes from about 6° at the front to 3° in the hindbrain; the atlas uses this. Paxinos agrees at the front but drifts to about −5° by bregma −7.
+
 <img src="./images/atlas_scaling/tilt_summary.png" width="100%">
 
-*Tilt of stereotaxic coronal (a) and horizontal (b) planes relative to the Allen CCF, measured in CCF units before rescaling. Coronal: positive means the ventral end of the plane lies further posterior in Allen. Horizontal: negative means the plane rises going posterior. Paxinos: median of five sagittal plates; the band spans the middle three. IBL: mean of 99 probes; the bar spans the lab means. Curves smoothed over 0.75 mm.*
+*Tilt of stereotaxic coronal (a) and horizontal (b) planes relative to the Allen CCF, in CCF units. Coronal: positive means the ventral end of the plane lies further posterior in Allen. Horizontal: negative means the plane rises going posterior. Black: Duke's shape at the mean tilt, used for the atlas. Paxinos: median of five sagittal plates; the band spans the middle three. IBL: mean of 99 probes; the bar spans the lab means. Curves smoothed over 0.75 mm.*
 
 <img src="./images/atlas_scaling/grid_summary.png" width="100%">
 
@@ -37,16 +47,15 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 
 <img src="./images/atlas_scaling/coronal_vs_horizontal.png" width="100%">
 
-*Stereotaxic grid drawn in Allen coordinates (sagittal view, anterior left). Angles are exaggerated 3× so the difference is visible.*
+*Stereotaxic grid drawn in Allen coordinates (sagittal view, anterior left). Angles exaggerated 3×.*
 
-If Allen were simply rotated, the stereotaxic grid would turn rigidly. Instead it is a slight parallelogram:
+Allen isn't just rotated relative to stereotaxic space; the grid is a slight parallelogram:
 
-- **Vertical lines** (coronal planes) lean about 4.5°. They set how a vertical probe drifts in AP with depth: about 0.4 mm at 5 mm.
-- **Horizontal lines** slope about 8° on average, about 13° at the front and 3° in the hindbrain. They set depth errors away from bregma.
-
+- **Coronal planes** (vertical lines) lean about 4.5°. This sets how far a vertical probe drifts in AP with depth: about 0.4 mm at 5 mm. This is the tilt the tools use.
+- **Horizontal planes** slope about 8° on average (13° at the front, 3° in the hindbrain). This sets depth errors away from bregma, and is why whole-brain overlays look more rotated than 4.5°.
 
 ## Notes
 
 - **Units.** Angles are measured in the Allen CCF before rescaling. Tools that tilt after rescaling need a larger number: tan(tool angle) = tan(Allen angle) × AP scale ÷ DV scale.
-- **Caveats.** There are only two in-skull datasets, both averages of adult C57BL/6 mice. Overall tilt is uncertain by about ±2°, depending on how bregma and lambda are placed. Individual animals vary by a few hundred µm.
+- **Caveats.** Only two in-skull datasets, both averages of adult C57BL/6 mice. Overall tilt is uncertain by about ±2°. Individual animals vary by a few hundred µm.
 - **Details, methods and code:** [allen-ccf-stereotaxic](https://github.com/Julie-Fabre/allen-ccf-stereotaxic).
