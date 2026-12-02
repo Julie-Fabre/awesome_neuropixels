@@ -8,6 +8,11 @@ It also isn't levelled on bregma and lambda, so its coronal planes are tilted co
 
 ## Short version
 
+<img src="./images/atlas_scaling/overlay_allen.png" width="60%">
+
+*Each atlas rotated and scaled onto the Allen template, fitted on the forebrain and midbrain (bregma +3.5 to −4 mm). The box and grid are the atlas's own stereotaxic frame (1 mm), drawn as they land on Allen. The angle is driven mostly by the brain's long axis, so it reflects the horizontal tilt more than the coronal tilt. Paxinos doesn't match behind bregma −4, because its tilt changes along the brain. Sagittal, about 1 mm lateral.*
+
+
 - **In-skull MRI atlases** ([Duke](https://pmc.ncbi.nlm.nih.gov/articles/PMC12042906/), [Perens](https://doi.org/10.1007/s12021-023-09623-9)), levelled on bregma and lambda from micro-CT. Averaged, their coronal planes are tilted about 5° to Allen at the front and about 3° in the hindbrain, 4.5° on average.
 - **IBL probe tracks:** about 5° at bregma −2, with large variation between probes and labs ([figure 2f](https://elifesciences.org/articles/100840)).
 - **Franklin & Paxinos sagittal plates:** similar at the front, decreasing to about −5° by bregma −7.
